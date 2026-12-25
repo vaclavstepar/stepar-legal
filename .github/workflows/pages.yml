@@ -42,6 +42,14 @@ jobs:
       - name: Stage public files
         run: python3 scripts/prepare-publication.py --output "$RUNNER_TEMP/legal-pages"
 
+      - name: Build and verify order attachments from the staged terms
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-crosextra-carlito fontconfig poppler-utils
+          python3 -m venv "$RUNNER_TEMP/terms-build"
+          "$RUNNER_TEMP/terms-build/bin/python" -m pip install 'reportlab==4.4.10' 'lxml==6.1.1'
+          "$RUNNER_TEMP/terms-build/bin/python" scripts/render_op.py --root "$RUNNER_TEMP/legal-pages" --out "$RUNNER_TEMP/legal-pages/terms-pdf"
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

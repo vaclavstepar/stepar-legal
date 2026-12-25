@@ -23,7 +23,7 @@ SITE = re.compile(
     rf"archive/ie/\d{{4}}-\d{{2}}-\d{{2}}/{DOCUMENT}\.html)"
 )
 TECHNICAL = re.compile(
-    r"(?:README\.md|scripts/(?:legal-catalogue|render-de|prepare-publication)\.py|"
+    r"(?:README\.md|scripts/(?:legal-catalogue|render-de|render_op|prepare-publication)\.py|"
     r"tests/legal-frame\.mjs|\.github/workflows/(?:pages|build-reklamacny-formular)\.yml|"
     r"de/(?:customer-pages-source|op-source)\.json|"
     r"\.build/sk-reklamacny-formular/(?:build|part\d{2}[a-z]?|chunk\d{2}[a-z]))"
