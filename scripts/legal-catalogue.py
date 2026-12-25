@@ -3,7 +3,7 @@ import hashlib, json, os, re
 from html import unescape
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
-COUNTRIES={'cz','sk','pl','ro','hu','de','es','fr','hr','bg','si','at'}
+COUNTRIES={'cz','sk','pl','ro','hu','de','es','fr','hr','bg','si','at','ie'}
 def build(root, commit):
     docs=[]
     for source in sorted(root.glob('*/*-current.html')):
